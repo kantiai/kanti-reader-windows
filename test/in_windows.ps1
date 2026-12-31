@@ -28,6 +28,12 @@ $family = powershell -NoProfile -Command "(Get-AppxPackage KantiAI.KantiReader).
 if (-not $family) { throw 'not installed' }
 
 $key = New-Object -ComObject WScript.Shell
+if ($Silent) { # GitHub's ARM machine still shows the first questions of Windows.
+  foreach ($name in 'Next', 'Next', 'Next', 'Accept') {
+    $e = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), $name))
+    if ($e) { try { $e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { "$name : $_" }; Start-Sleep 3 }
+  }
+}
 Start-Process "shell:AppsFolder\$family!Reader"; Start-Sleep 4
 $app = Find ([Windows.Automation.AutomationElement]::RootElement) 'Kanti Reader' 'Children'
 Shot 'start'; $key.AppActivate('Kanti Reader') | Out-Null; Start-Sleep 1
