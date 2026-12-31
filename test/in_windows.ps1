@@ -30,7 +30,7 @@ if (-not $family) { throw 'not installed' }
 $key = New-Object -ComObject WScript.Shell
 Start-Process "shell:AppsFolder\$family!Reader"; Start-Sleep 4
 $app = Find ([Windows.Automation.AutomationElement]::RootElement) 'Kanti Reader' 'Children'
-$app.SetFocus(); Start-Sleep 1
+Shot 'start'; $key.AppActivate('Kanti Reader') | Out-Null; Start-Sleep 1
 Set-Clipboard "Your parcel is next to the plant. The kettle has finished, and the tea is ready.`r`n`r`nMeet Dr. Lee at 5:30 pm. Bring the blue folder!`r`nThe last bus leaves at ten."
 $key.SendKeys('^v'); Start-Sleep 1
 if (-not $Silent) {
