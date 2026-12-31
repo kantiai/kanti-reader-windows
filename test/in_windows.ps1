@@ -29,10 +29,11 @@ if (-not $family) { throw 'not installed' }
 
 $key = New-Object -ComObject WScript.Shell
 if ($Silent) { # GitHub's ARM machine still shows the first questions of Windows.
-  foreach ($name in 'Next', 'Next', 'Next', 'Accept') {
+  foreach ($name in 'Next', 'Accept', 'Next', 'Accept', 'Next', 'Accept', 'Next', 'Accept') {
     $e = [Windows.Automation.AutomationElement]::RootElement.FindFirst('Descendants', (New-Object Windows.Automation.PropertyCondition ([Windows.Automation.AutomationElement]::NameProperty), $name))
     if ($e) { try { $e.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { "$name : $_" }; Start-Sleep 3 }
   }
+  Get-Process WWAHost, UserOOBEBroker, WebExperienceHostApp -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2; Shot 'desktop'
 }
 Start-Process "shell:AppsFolder\$family!Reader"; Start-Sleep 4
 $app = Find ([Windows.Automation.AutomationElement]::RootElement) 'Kanti Reader' 'Children'
