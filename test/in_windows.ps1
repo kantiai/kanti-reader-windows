@@ -19,8 +19,8 @@ function Marked { $box = $app.FindFirst('Descendants', (New-Object Windows.Autom
 
 $kit = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1 -ExpandProperty FullName
 $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=Kanti AI' -KeyUsage DigitalSignature -FriendlyName test -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-Export-Certificate $cert -FilePath build\test.cer | Out-Null
-Import-Certificate build\test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+[IO.File]::WriteAllBytes("$pwd\build\test.cer", $cert.Export("Cert"))
+certutil -addstore TrustedPeople build\test.cer | Select-Object -Last 1
 Copy-Item build\KantiReader-1.0.1.msixbundle build\signed.msixbundle -Force
 & $kit sign /fd SHA256 /sha1 $cert.Thumbprint build\signed.msixbundle | Select-Object -Last 2
 if (Get-Command powershell -ErrorAction SilentlyContinue) { powershell -NoProfile -Command "Add-AppxPackage -Path build\signed.msixbundle; Get-AppxPackage KantiAI.KantiReader | Format-List Name, Version, Architecture, PackageFamilyName" }
