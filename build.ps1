@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force build\msix | Out-Null
 foreach ($a in 'x64', 'arm64') {
     $dir = "build\$a"; New-Item -ItemType Directory -Force "$dir\Assets" | Out-Null
     $env1, $target = if ($a -eq 'x64') { 'x64', 'x86_64' } else { 'x64_arm64', 'aarch64' }
-    $c = "rc /nologo /Isrc /fo build\$a.res src\reader.rc && " +
+    $c = "`"$kit\rc.exe`" /nologo /Isrc /fo build\$a.res src\reader.rc && " +
          "clang-cl --target=$target-pc-windows-msvc /nologo /O2 /MT /DNDEBUG /DKANTI_STATIC /D_CRT_SECURE_NO_WARNINGS -Wall -Wno-unused -Wno-deprecated-declarations -Wno-c++98-compat /clang:-ffp-contract=off " +
          "/DKT_WEIGHTS=\`"kt_weights.h\`" /Inative /Iengine src\reader.c native\kanti_lib.c engine\kt.c engine\g2p.c build\$a.res /Fobuild\obj-$a- /Fe$dir\KantiReader.exe " +
          "/link /SUBSYSTEM:WINDOWS user32.lib gdi32.lib comctl32.lib comdlg32.lib shell32.lib winmm.lib"
