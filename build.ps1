@@ -23,6 +23,6 @@ foreach ($a in 'x64', 'arm64') {
     & "$kit\makeappx.exe" pack /o /d $dir /p "build\msix\KantiReader-$a.msix" | Select-Object -Last 1
     if ($LASTEXITCODE) { throw "the $a package failed" }
 }
-& "$kit\makeappx.exe" bundle /o /bv 1.0.2.0 /d build\msix /p build\KantiReader-1.0.2.msixbundle | Select-Object -Last 1
+& "$kit\makeappx.exe" bundle /o /bv 1.0.4.0 /d build\msix /p build\KantiReader-1.0.4.msixbundle | Select-Object -Last 1
 if ($LASTEXITCODE) { throw 'the bundle failed' }
 Get-Item build\*.msixbundle, build\*\*.exe | Format-Table FullName, Length
